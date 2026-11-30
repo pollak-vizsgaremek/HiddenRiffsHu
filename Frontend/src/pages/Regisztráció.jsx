@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { Navigate } from "react-router";
+import { useState } from "react";
+import { useNavigate } from "react-router";
 import { ToastContainer, toast } from "react-toastify";
 
 export default function Regisztáció() {
@@ -8,7 +8,9 @@ export default function Regisztáció() {
   const [password, setPassword] = useState("");
   const [email, setEmail] = useState("");
 
-  function register() {
+  const navigate = useNavigate();
+
+  async function register() {
     const newUser = {
       fullName,
       username,
@@ -16,23 +18,26 @@ export default function Regisztáció() {
       password,
     };
 
-    fetch("http://localhost:3300/users", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(newUser),
-    })
-      .then(() => {
-        Navigate("/");
-      })
-      .catch(() => {
-        toast("Sikertelen regisztráció!", {
-          position: "top-right",
-          type: "error",
-          theme: "dark",
-        });
+    try {
+      const response = await fetch("/api/users", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(newUser),
       });
+
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error ?? "Hiba a regisztráció során!");
+      }
+
+      navigate("/");
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : "Hiba a regisztráció során!",
+      );
+    }
   }
 
   return (
@@ -58,7 +63,7 @@ export default function Regisztáció() {
         />
         <input
           id="email"
-          type="text"
+          type="email"
           placeholder="email"
           required
           value={email}

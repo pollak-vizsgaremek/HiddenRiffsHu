@@ -1,35 +1,26 @@
 import { useEffect, useState } from "react";
-import { Navigate } from "react-router";
+import { useNavigate } from "react-router";
 import { toast, ToastContainer } from "react-toastify";
 
 export default function Bejelentkezés() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
 
-  //function getUsername() {
-  //fetch("").then(async (res) => {
-  // const data = await res.json();
-  //
-  // setUsername(data);
-  //});
-  //}
 
-  //useEffect(() => {
-  //  getUsername();
-  //}, []);
+  const navigate = useNavigate();
 
-  function login() {
-    fetch("http://localhost:3300/users")
-      .then(() => {
-        Navigate("/");
-      })
-      .catch(() => {
-        toast("Sikertelen bejelentkezés!", {
-          position: "top-right",
-          type: "error",
-          theme: "dark",
-        });
-      });
+  async function login() {
+    const response = await fetch("api/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ username, password }),
+    })
+    if (!response.ok) {
+      throw new Error("Hiba a bejelentkezés során!");
+    }
+    navigate("/");
   }
 
   return (
