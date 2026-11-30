@@ -3,8 +3,8 @@ import "dotenv/config";
 
 import { sequel } from "./utils/database.js";
 import { User } from "./models/Felhasznalo.model.js";
-import { Mufaj } from "./models/mufaj.model.js";
-import { Bandak } from "./models/bandak.model.js";
+import { Mufaj } from "./models/Mufaj.model.js";
+import { Bandak } from "./models/Bandak.model.js";
 import { Zene } from "./models/Zene.model.js";
 import { Album } from "./models/Album.model.js";
 import { Felvett_Zene } from "./models/Felvett_Zenek.model.js";
@@ -30,9 +30,9 @@ app.listen(3300, async () => {
   console.log("Sikeres: http://localhost:3300");
 
   try {
-    sequel.sync({alter: true})
+    sequel.sync({ alter: true });
   } catch (error) {
-    console.log(error)
+    console.log(error);
   }
 });
 
@@ -78,4 +78,3 @@ app.post("/zene_felvetel", async (req, res) => {
 
   res.status(201).json({ msg: "Sikeres hozzáadás!" });
 });
-

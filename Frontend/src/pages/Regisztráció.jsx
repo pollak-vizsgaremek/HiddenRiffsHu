@@ -1,27 +1,38 @@
-import React, { useState } from "react";
+import { useEffect, useState } from "react";
+import { Navigate } from "react-router";
 import { ToastContainer, toast } from "react-toastify";
 
 export default function Regisztáció() {
+  const [fullName, setfullName] = useState("");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [email, setEmail] = useState("");
 
-  //TODO: TÖRÖLD KI MAJD
-  function submit() {
-    console.log(username, "username");
-    console.log(password, "password");
-    console.log(email, "email");
+  function register() {
+    const newUser = {
+      fullName,
+      username,
+      email,
+      password,
+    };
 
-    toast("Sikeres regisztáció", {
-      theme: "dark",
-      closeButton: true,
-      draggable: true,
-      draggableDirection: "y",
-      type: "success",
-      style: {
-        backgroundColor: "grey",
+    fetch("http://localhost:3300/users", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
       },
-    });
+      body: JSON.stringify(newUser),
+    })
+      .then(() => {
+        Navigate("/");
+      })
+      .catch(() => {
+        toast("Sikertelen regisztráció!", {
+          position: "top-right",
+          type: "error",
+          theme: "dark",
+        });
+      });
   }
 
   return (
@@ -29,6 +40,14 @@ export default function Regisztáció() {
       <div>
         <div className="navbar"></div>
         <h3>Regisztráció</h3>
+        <input
+          id="fullName"
+          type="text"
+          placeholder="teljes név"
+          required
+          value={fullName}
+          onChange={(e) => setfullName(e.target.value)}
+        />
         <input
           id="username"
           type="text"
@@ -47,13 +66,13 @@ export default function Regisztáció() {
         />
         <input
           id="password"
-          type="text"
+          type="password"
           placeholder="jelszó"
           required
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
-        <button type="button" onClick={submit}>
+        <button type="button" onClick={register}>
           Regisztráció
         </button>
       </div>

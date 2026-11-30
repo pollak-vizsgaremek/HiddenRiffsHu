@@ -10,6 +10,7 @@ const AlbumokPage = lazy(() => import("./pages/Albumok.jsx"));
 const ZenekPage = lazy(() => import("./pages/Zenék.jsx"));
 const FelvetelPage = lazy(() => import("./pages/Zene_Felvétel.jsx"));
 const RegisztracioPage = lazy(() => import("./pages/Regisztráció.jsx"));
+const BejelentkezesPage = lazy(() => import("./pages/Bejelentkezés.jsx"));
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -17,6 +18,7 @@ createRoot(document.getElementById("root")).render(
       <Routes>
         <Route path="/" element={<MainPage />} />
         <Route path="/regisztracio" element={<RegisztracioPage />} />
+        <Route path="/bejelentkezes" element={<BejelentkezesPage />} />
         <Route path="/felvetel" element={<FelvetelPage />} />
         <Route path="/mufajok" element={<MufajokPage />} />
         <Route path="/zenek" element={<ZenekPage />} />
