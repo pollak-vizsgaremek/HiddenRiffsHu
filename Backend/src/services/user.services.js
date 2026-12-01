@@ -1,6 +1,6 @@
 import { User } from "../models/Felhasznalo.model.js";
-import { Mufaj } from "../models/mufaj.model.js";
-import { Bandak } from "../models/bandak.model.js";
+import { Mufaj } from "../models/Mufaj.model.js";
+import { Bandak } from "../models/Bandak.model.js";
 import { Album } from "../models/Album.model.js";
 import { Zene } from "../models/Zene.model.js";
 import { sequel } from "../utils/database.js";
