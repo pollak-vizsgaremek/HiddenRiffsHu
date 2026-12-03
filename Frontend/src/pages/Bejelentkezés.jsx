@@ -10,17 +10,28 @@ export default function Bejelentkezés() {
   const navigate = useNavigate();
 
   async function login() {
-    const response = await fetch("api/login", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ username, password }),
-    })
-    if (!response.ok) {
-      throw new Error("Hiba a bejelentkezés során!");
+    try {
+      const response = await fetch("/api/v1/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ username, password }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(data.msg ?? "Hiba a bejelentkezés során!");
+      }
+
+      localStorage.setItem("user", JSON.stringify(data.user));
+      navigate("/");
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : "Hiba a bejelentkezés során!",
+      );
     }
-    navigate("/");
   }
 
   return (

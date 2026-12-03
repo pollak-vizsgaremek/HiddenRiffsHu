@@ -19,7 +19,7 @@ export default function Regisztáció() {
     };
 
     try {
-      const response = await fetch("/api/users", {
+      const response = await fetch("/api/v1/auth/register", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -29,10 +29,10 @@ export default function Regisztáció() {
 
       if (!response.ok) {
         const error = await response.json();
-        throw new Error(error.error ?? "Hiba a regisztráció során!");
+        throw new Error(error.msg ?? "Hiba a regisztráció során!");
       }
 
-      navigate("/");
+      navigate("/bejelentkezes");
     } catch (error) {
       toast.error(
         error instanceof Error ? error.message : "Hiba a regisztráció során!",
