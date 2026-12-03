@@ -6,7 +6,6 @@ export default function Bejelentkezés() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
 
-
   const navigate = useNavigate();
 
   async function login() {
@@ -37,7 +36,10 @@ export default function Bejelentkezés() {
   return (
     <>
       <div>
-        <div className="navbar"></div>
+        <div className="navbar">
+          <h1 className="cim">HiddenRiffsHu</h1>
+          <h4 className="szlogen">Ahol a dalok felszínre törnek</h4>
+        </div>
         <form action="">
           <h3>Bejelentkezés</h3>
           <input

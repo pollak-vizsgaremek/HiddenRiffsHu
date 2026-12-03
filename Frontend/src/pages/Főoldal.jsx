@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router";
 
 export default function Főoldal() {
   return (
@@ -13,6 +14,19 @@ export default function Főoldal() {
         zenekarokat az alternatív összes műfajában, ez az oldal neked szól!{" "}
         <br /> Ha úgy gondolod, hogy a te bandád is ide illik, vedd fel velünk a
         kapcsolatot!
+      </div>
+      <div className="btns">
+        <h3>Műfajok:</h3>
+        <button type="button">Metal</button>
+        <button type="button">Rock</button>
+        <button type="button">Punk</button>
+        <button type="button">Alter</button>
+      </div>
+      <div className="elerhetosegek">
+        <h2>Elérhetőségek: </h2>
+        <h2>instagram: @hiddenriffshu</h2>
+        <h2>tiktok: @hiddenriffshu</h2>
+        <h2>facebook: HiddenRiffsHungary</h2>
       </div>
     </div>
   );

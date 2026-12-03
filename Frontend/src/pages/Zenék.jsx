@@ -4,22 +4,34 @@ import { useEffect, useState } from "react";
 export default function Zenék() {
   const [zenek, setZenek] = useState([]);
 
+  async function getZenek() {
+    fetch("/api/v1/auth/zenek").then(async (res) => {
+      const data = await res.json();
+      setZenek(data);
+    });
+  }
+
   useEffect(() => {
-    fetch(`${API_URL}/zenek`)
-      .then((response) => {
-        if (!response.ok) throw new Error("A zenék betöltése sikertelen!");
-        return response.json();
-      })
-      .then(setZenek)
-      .catch((error) => console.error(error));
+    getZenek();
   }, []);
 
   return (
     <>
-      <h3>Zenék</h3>
-      {zenek.map((zene) => (
-        <div key={zene.id}>{zene.cim}</div>
-      ))}
+      <div>
+        <div className="navbar">
+          <h1 className="cim">HiddenRiffsHu</h1>
+          <h4 className="szlogen">Ahol a dalok felszínre törnek</h4>
+        </div>
+        <h3>Zenék</h3>
+        {zenek.map((zene) => (
+          <div key={zene.id}>
+            <h2>cím: {zene.cim}</h2>
+            <h2>album: {zene.albumId.name}</h2>
+            <h2>banda: {zene.bandaId.name}</h2>
+            <h2>műfaj: {zene.mufajId.name}</h2>
+          </div>
+        ))}
+      </div>
     </>
   );
 }

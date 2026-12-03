@@ -7,7 +7,10 @@ export const sequel = new Sequelize(
   {
     host: process.env.DB_HOST || "localhost",
     // MySQL/MariaDB (XAMPP) listens on 3306. 3300 is the Express port!
-    port: Number(process.env.DB_PORT || 3306),
+    port: Number(process.env.DB_PORT || 3300),
     dialect: "mysql",
+    dialectOptions: {
+      allowPublicKeyRetrieval: true,
+    },
   },
 );

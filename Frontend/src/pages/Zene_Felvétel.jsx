@@ -12,22 +12,14 @@ export default function Zene_Felvétel() {
     console.log(banda);
     console.log(album);
     console.log(mufaj);
-
-    toast("Sikeres beküldés!", {
-      theme: "dark",
-      closeButton: true,
-      draggable: true,
-      draggableDirection: "y",
-      type: "success",
-      style: {
-        backgroundColor: "grey",
-      },
-    });
   }
 
   return (
     <div>
-      <div className="navbar"></div>
+      <div className="navbar">
+        <h1 className="cim">HiddenRiffsHu</h1>
+        <h4 className="szlogen">Ahol a dalok felszínre törnek</h4>
+      </div>
       <form action="">
         <h3>Zene Ajánlás</h3>
         <input

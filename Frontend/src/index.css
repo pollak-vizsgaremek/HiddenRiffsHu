@@ -43,3 +43,43 @@ body {
   color: #d0bdcf;
   align-self: center;
 }
+
+.btns {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.btns button {
+  height: 100px;
+  width: 200px;
+  text-align: center;
+  font-size: 64px;
+  color: #e1ade5;
+  border-radius: 15px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.btns button:hover {
+  background-color: #4a3355;
+  height: 110px;
+  width: 220px;
+  color: #e8c0eb;
+  margin-top: 11px;
+}
+
+h3 {
+  font-size: 64px;
+  text-shadow: 0px 4px 4px rgba(225, 173, 229, 0.7);
+}
+
+.elerhetosegek {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+}
+
+.elerhetosegek h2 {
+  font-size: 32px;
+}
