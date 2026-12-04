@@ -26,9 +26,11 @@ body {
   justify-content: center;
   align-items: center;
   text-align: left;
-  font-size: 64px;
-  margin-left: 100px;
-  margin-right: 100px;
+  font-size: 48px;
+  left: 50%;
+  right: -50%;
+  transform: translate(50%, -50%);
+  margin-top: 30px;
 }
 
 .cim {
@@ -45,9 +47,14 @@ body {
 }
 
 .btns {
+  margin-top: 40px;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
+  left: 50%;
+  right: -50%;
+  transform: translate(50%, -50%);
 }
 
 .btns button {
@@ -72,14 +79,16 @@ body {
 h3 {
   font-size: 64px;
   text-shadow: 0px 4px 4px rgba(225, 173, 229, 0.7);
+  text-align: center;
 }
 
 .elerhetosegek {
   display: flex;
+  margin: 0;
   flex-direction: column;
   justify-content: end;
-}
-
-.elerhetosegek h2 {
   font-size: 32px;
+  right: 0%;
+  left: 100%;
+  transform: translate(100%, 0%);
 }

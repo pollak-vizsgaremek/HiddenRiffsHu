@@ -23,7 +23,10 @@ export default function Albumok() {
       </div>
       <h3>Albumok</h3>
       {albumok.map((album) => {
-        <div></div>;
+        <div>
+          <h2>album neve: {album.name}</h2>
+          <h2>zenék száma: {album.zenek_szama}</h2>
+        </div>;
       })}
     </div>
   );

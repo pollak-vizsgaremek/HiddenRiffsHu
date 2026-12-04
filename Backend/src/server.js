@@ -9,11 +9,8 @@ import { Mufaj } from "./models/Mufaj.model.js";
 import { Bandak } from "./models/Bandak.model.js";
 import { Zene } from "./models/Zene.model.js";
 import { Album } from "./models/Album.model.js";
-import { Felvett_Zene } from "./models/Felvett_Zenek.model.js";
 import { authRouter } from "./controller/auth.controller.js";
 
-Felvett_Zene.belongsTo(Zene, { foreignKey: "zeneId" });
-Zene.hasMany(Felvett_Zene, { foreignKey: "zeneId" });
 Zene.belongsTo(Album, { foreignKey: "albumId" });
 Zene.belongsTo(Mufaj, { foreignKey: "mufajId" });
 Album.hasMany(Zene, { foreignKey: "albumId" });
