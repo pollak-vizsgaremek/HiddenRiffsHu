@@ -124,3 +124,8 @@ body {
   font-size: 1164px;
   color: #e1ade5;
 }
+.bandak {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
