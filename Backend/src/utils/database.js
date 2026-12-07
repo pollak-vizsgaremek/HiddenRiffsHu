@@ -8,8 +8,5 @@ export const sequel = new Sequelize(
     host: process.env.DB_HOST || "localhost",
     port: Number(process.env.DB_PORT || 3300),
     dialect: "mysql",
-    dialectOptions: {
-      allowPublicKeyRetrieval: true,
-    },
   },
 );

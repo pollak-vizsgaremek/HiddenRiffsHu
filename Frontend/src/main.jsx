@@ -15,7 +15,7 @@ const TortaPage = lazy(() => import("./pages/Törtnénelem.jsx"));
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
-      <Suspense fallback={<div>Betöltés...</div>}>
+      <Suspense className="fallback" fallback={<div >Betöltés...</div>}>
         <Routes>
           <Route path="/" element={<MainPage />} />
           <Route path="/regisztracio" element={<RegisztracioPage />} />

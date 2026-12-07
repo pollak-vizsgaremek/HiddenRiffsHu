@@ -40,8 +40,7 @@ export default function Bejelentkezés() {
           <h1 className="cim">HiddenRiffsHu</h1>
           <h4 className="szlogen">Ahol a dalok felszínre törnek</h4>
         </div>
-        <form action="">
-          <h3>Bejelentkezés</h3>
+          <h3 className="felirat">Bejelentkezés</h3>
           <input
             id="username"
             type="text"
@@ -61,7 +60,6 @@ export default function Bejelentkezés() {
           <button type="button" onClick={login}>
             Bejelentkezés
           </button>
-        </form>
       </div>
       <ToastContainer />
     </>

@@ -30,20 +30,22 @@ body {
   left: 50%;
   right: -50%;
   transform: translate(50%, -50%);
-  margin-top: 30px;
+  margin-top: 120px;
 }
 
 .cim {
   font-size: 128px;
   color: #e1ade5;
   text-shadow: 0px 4px 4px rgba(0, 0, 0, 1);
-  align-self: center;
+  align-self: center;  
+  margin-top: 10px;
 }
 
 .szlogen {
   font-size: 32px;
   color: #d0bdcf;
   align-self: center;
+  margin-top: 4px;
 }
 
 .btns {
@@ -76,7 +78,7 @@ body {
   margin-top: 11px;
 }
 
-h3 {
+.mufaj {
   font-size: 64px;
   text-shadow: 0px 4px 4px rgba(225, 173, 229, 0.7);
   text-align: center;
@@ -91,4 +93,34 @@ h3 {
   right: 0%;
   left: 100%;
   transform: translate(100%, 0%);
+}
+
+
+
+.felirat{
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-self: center;
+  font-size: 64px;
+  left: 50%;
+  right: -50%;
+  transform: translate(50%, -50%);
+  margin: 0;
+  
+}
+
+.form{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.fallback{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1164px;
+  color: #e1ade5;
 }
