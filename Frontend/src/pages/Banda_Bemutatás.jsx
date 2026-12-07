@@ -5,6 +5,12 @@ export default function Műfajok() {
   const [album, setAlbum] = useState([]);
   const [zenek, setZenek] = useState([]);
 
+  const bandainfok = Map.Groupby(banda, album, zenek);
+
+  async function getBanda() {
+    
+  }
+
   return (
     <div>
       <div className="navbar">
@@ -12,7 +18,13 @@ export default function Műfajok() {
         <h4 className="szlogen">Ahol a dalok felszínre törnek</h4>
       </div>
       <h3>Banda Bemutatás</h3>
-      <div></div>
+      {banda.map((banda) => {
+      <section id={banda.id}>
+        <div>
+
+        </div>
+      </section>
+      })};
     </div>
   );
 }

@@ -92,3 +92,9 @@ h3 {
   left: 100%;
   transform: translate(100%, 0%);
 }
+
+.bandak {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}

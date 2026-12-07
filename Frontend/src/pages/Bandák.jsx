@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router";
 
 export default function Bandák() {
   const [bandak, setBandak] = useState([]);
@@ -21,9 +22,15 @@ export default function Bandák() {
         <h4 className="szlogen">Ahol a dalok felszínre törnek</h4>
       </div>
       <h3>Bandák</h3>
-      {bandak.map((banda) => {
-        <div></div>;
-      })}
+      <div className="bandak">
+        {bandak.map((banda) => {
+          <div className="row" id={banda.id}>
+            <Link to="/bandabemutato/{banda.id}">
+              <h3>{banda.name}</h3>
+            </Link>
+          </div>;
+        })}
+      </div>
     </div>
   );
 }
