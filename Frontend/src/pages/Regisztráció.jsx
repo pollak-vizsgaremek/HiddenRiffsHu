@@ -46,9 +46,10 @@ export default function Regisztáció() {
         <div className="navbar">
           <h1 className="cim">HiddenRiffsHu</h1>
           <h4 className="szlogen">Ahol a dalok felszínre törnek</h4>
+          <h3 className="felirat">Regisztráció</h3>
         </div>
         <div>
-        <h3 className="felirat">Regisztráció</h3>
+
         <input
           id="fullName"
           type="text"

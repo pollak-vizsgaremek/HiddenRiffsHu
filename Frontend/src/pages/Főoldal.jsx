@@ -16,7 +16,7 @@ export default function Főoldal() {
         kapcsolatot!
       </div>
       <div className="btns">
-        <h3>Műfajok:</h3>
+        <h3 className="fooldalszoveg">Műfajok:</h3>
         <button type="button">Metal</button>
         <button type="button">Rock</button>
         <button type="button">Punk</button>

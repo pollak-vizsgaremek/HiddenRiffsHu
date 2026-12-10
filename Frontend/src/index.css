@@ -6,8 +6,8 @@
 
 body {
   background-color: #312238;
-  width: 100vh;
-  height: 100vw;
+  margin: 0;
+  min-height: 100vh;
   color: white;
 }
 
@@ -15,8 +15,12 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  width: 100vw;
-  height: 630px;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  min-height: clamp(250px, 60vh, 630px);
+  padding: 1rem;
+  box-sizing: border-box;
   background: linear-gradient(0deg, #312238, black);
   margin: 0;
 }
@@ -25,24 +29,27 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  text-align: left;
-  font-size: 48px;
-  left: 50%;
-  right: -50%;
-  transform: translate(50%, -50%);
-  margin-top: 120px;
+  text-align: center;
+  font-size: clamp(24px, 4vw, 48px);
+  width: 100%;
+  max-width: 1200px;
+  margin: 40px auto 0;
+  padding: 0 1rem;
+  box-sizing: border-box;
 }
 
 .cim {
-  font-size: 128px;
+  font-size: clamp(40px, 10vw, 128px);
+  line-height: 1.1;
   color: #e1ade5;
   text-shadow: 0px 4px 4px rgba(0, 0, 0, 1);
-  align-self: center;  
-  margin-top: 10px;
+  align-self: center;
+  margin: 10px 0 0;
+  overflow-wrap: anywhere;
 }
 
 .szlogen {
-  font-size: 32px;
+  font-size: clamp(16px, 3vw, 32px);
   color: #d0bdcf;
   align-self: center;
   margin-top: 4px;
@@ -52,11 +59,11 @@ body {
   margin-top: 40px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: left;
   align-items: center;
-  left: 50%;
-  right: -50%;
-  transform: translate(50%, -50%);
+  width: 100%;
+  text-align: center;
+  margin-left: 10px;
 }
 
 .btns button {
@@ -66,7 +73,7 @@ body {
   font-size: 64px;
   color: #e1ade5;
   border-radius: 15px;
-  justify-content: center;
+  justify-content: left;
   margin-top: 10px;
 }
 
@@ -85,29 +92,24 @@ body {
 }
 
 .elerhetosegek {
-  display: flex;
-  margin: 0;
-  flex-direction: column;
-  justify-content: end;
-  font-size: 32px;
-  right: 0%;
+ 
+  right: 0;
   left: 100%;
   transform: translate(100%, 0%);
+  flex-direction: column;
+  justify-content: end;
+  margin: 0px ;
+  font-size: clamp(20px, 3vw, 32px);
 }
 
 
 
-.felirat{
+.felirat {
   text-align: center;
-  display: flex;
-  justify-content: center;
   align-self: center;
-  font-size: 64px;
-  left: 50%;
-  right: -50%;
-  transform: translate(50%, -50%);
-  margin: 0;
-  
+  font-size: clamp(28px, 6vw, 64px);
+  margin: 0.5rem 0 0;
+  text-shadow: 0px 4px 4px rgba(225, 173, 229, 0.7);
 }
 
 .form{
@@ -129,3 +131,11 @@ body {
   flex-direction: column;
   justify-content: center;
 }
+
+.fooldalszoveg {
+  font-size: 60px;
+  text-align: left;
+  margin-left: 40px;
+}
+
+
