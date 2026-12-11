@@ -21,7 +21,7 @@ export default function Műfajok() {
       {banda.map((banda) => {
       <section id={banda.id}>
         <div>
-
+          
         </div>
       </section>
       })};

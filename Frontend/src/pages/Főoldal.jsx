@@ -17,10 +17,18 @@ export default function Főoldal() {
       </div>
       <div className="btns">
         <h3 className="fooldalszoveg">Műfajok:</h3>
-        <button type="button">Metal</button>
-        <button type="button">Rock</button>
-        <button type="button">Punk</button>
-        <button type="button">Alter</button>
+        <a href="/bandak" type="button">
+          Metal
+        </a>
+        <a href="/bandak" type="button">
+          Rock
+        </a>
+        <a href="/bandak" type="button">
+          Punk
+        </a>
+        <a href="/bandak" type="button">
+          Alter
+        </a>
       </div>
       <div className="elerhetosegek">
         <h2>Elérhetőségek: </h2>

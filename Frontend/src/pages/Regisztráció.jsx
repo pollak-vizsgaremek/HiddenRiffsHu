@@ -48,8 +48,7 @@ export default function Regisztáció() {
           <h4 className="szlogen">Ahol a dalok felszínre törnek</h4>
           <h3 className="felirat">Regisztráció</h3>
         </div>
-        <div>
-
+        <div className="loginreg_form">
         <input
           id="fullName"
           type="text"
@@ -85,7 +84,6 @@ export default function Regisztáció() {
         <button type="button" onClick={register}>
           Regisztráció
         </button>
-        
         </div>
       </div>
       <ToastContainer />

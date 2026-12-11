@@ -6,10 +6,10 @@ export default function Törtnénelem() {
       <div className="navbar">
         <h1 className="cim">HiddenRiffsHu</h1>
         <h4 className="szlogen">Ahol a dalok felszínre törnek</h4>
+        <h3 className="felirat">A stílus története</h3>
       </div>
       <div>
-        <h3>A stílus története</h3>
-        <div>
+        <div className="paragrafusok">
           <p className="para1">
             Az alternatív, mint stílus, Magyarországra először a rock hozta be,
             pontosítva az 1960-ban alakult Metró zenekar, később az Omega és az
