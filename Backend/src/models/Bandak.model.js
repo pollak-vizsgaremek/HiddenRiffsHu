@@ -11,7 +11,6 @@ export const Bandak = sequel.define(
     mufajId: {
       type: DataTypes.INTEGER,
       allowNull: false,
-      unique: true,
     },
   },
   {
