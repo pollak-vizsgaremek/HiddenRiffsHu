@@ -8,15 +8,12 @@ export const Album = sequel.define(
       type: DataTypes.STRING,
       allowNull: false,
     },
-    zenek_szama: DataTypes.INTEGER,
     bandaId: {
       type: DataTypes.INTEGER,
-      unique: true,
     },
     mufajId: {
       type: DataTypes.INTEGER,
       allowNull: false,
-      unique: true,
     },
   },
   {

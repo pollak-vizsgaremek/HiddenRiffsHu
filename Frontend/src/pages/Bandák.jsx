@@ -20,12 +20,12 @@ export default function Bandák() {
       <div className="navbar">
         <h1 className="cim">HiddenRiffsHu</h1>
         <h4 className="szlogen">Ahol a dalok felszínre törnek</h4>
+        <h3 className="felirat">Bandák</h3>
       </div>
-      <h3>Bandák</h3>
       <div className="bandak">
         {bandak.map((banda) => {
           <div className="row" id={banda.id}>
-            <Link to="/bandabemutato/{banda.id}">
+            <Link to="/bandabemutato/:banda.id">
               <h3>{banda.name}</h3>
             </Link>
           </div>;

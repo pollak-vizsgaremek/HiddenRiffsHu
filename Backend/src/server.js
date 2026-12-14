@@ -30,7 +30,7 @@ app.use("/api/v1/auth", authRouter);
 app.listen(3300, async () => {
   try {
     await sequel.sync({ alter: true });
-    console.log("Elindult!");
+    console.log("Elindult a szerver!");
   } catch (error) {
     console.log(error);
   }
