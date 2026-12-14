@@ -12,21 +12,21 @@ export default function Főoldal() {
         A HiddenRiffsHu magyar alternatív zenekarokkal foglalkozik -akiknek még
         nem sikerült a felszínre törni-. Ha szeretnél megismerni aktív hazai
         zenekarokat az alternatív összes műfajában, ez az oldal neked szól!{" "}
-        <br /> Ha úgy gondolod, hogy a te bandád is ide illik, vedd fel velünk a
+        <br />  Ha úgy gondolod, hogy a te bandád is ide illik, vedd fel velünk a
         kapcsolatot!
       </div>
       <div className="btns">
         <h3 className="fooldalszoveg">Műfajok:</h3>
-        <a href="/bandak" type="button">
+        <a href="/bandak" className="genre-btn" type="button">
           Metal
         </a>
-        <a href="/bandak" type="button">
+        <a href="/bandak" className="genre-btn" type="button">
           Rock
         </a>
-        <a href="/bandak" type="button">
+        <a href="/bandak" className="genre-btn" type="button">
           Punk
         </a>
-        <a href="/bandak" type="button">
+        <a href="/bandak" className="genre-btn" type="button">
           Alter
         </a>
       </div>

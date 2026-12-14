@@ -29,13 +29,14 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  text-align: center;
+  text-align: justify;
   font-size: clamp(24px, 4vw, 48px);
   width: 100%;
   max-width: 1200px;
   margin: 40px auto 0;
   padding: 0 1rem;
   box-sizing: border-box;
+  
 }
 
 .cim {
@@ -55,34 +56,88 @@ body {
   margin-top: 4px;
 }
 
+/* Lets the border gradient rotate smoothly */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* A gombokat tartalmazó doboz */
 .btns {
-  margin-top: 40px;
-  display: flex;
-  flex-direction: column;
-  justify-content: left;
-  align-items: baseline;
-  width: 100%;
-  text-align: center;
-  margin-left: 10px;
+  display: flex;               /* a gombok flexbox elrendezésben vannak */
+  flex-direction: column;      /* egymás alá kerülnek, nem egymás mellé */
+  align-items: flex-start;     /* balra igazítja őket (nem nyújtja szét a teljes szélességre) */
+  gap: 8px;                    /* távolság a gombok között */
+  margin: 40px 0 0 230px;    /* felül 40px, bal oldalon 230px (ez tolja be jobbra) */
 }
 
-.btns a {
-  height: 100px;
-  width: 200px;
+/* Egy műfaj gomb (Metal, Rock, Punk...) */
+.btns .genre-btn {
+  position: relative;          /* ez kell, hogy az ::after aláhúzás ehhez a gombhoz igazodjon */
+  display: inline-block;       /* a link úgy viselkedik, mint egy doboz (lehet rá padding, transform) */
+  padding: 10px 48px 10px 20px;
+  margin-left: 21px;
+
+  font-family: "jaini Purva", serif;
+  font-size: 56px;
+  line-height: 1;
+  text-transform: uppercase;   /* mindent NAGYBETŰSRE alakít */
+  text-decoration: none;       /* leveszi a link alapértelmezett aláhúzását */
   text-align: center;
-  font-size: 64px;
   color: #e1ade5;
-  border-radius: 15px;
-  justify-content: left;
-  margin-top: 10px;
+
+  background: none;            /* nincs háttér */
+  border: none;                /* nincs keret */
+  box-shadow: none;            /* nincs árnyék */
+
+  /* a mozgás animációja: 0.4 másodperc alatt, "lágy lassulós" görbével */
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.btns a:hover {
-  background-color: #4a3355;
-  height: 110px;
-  width: 220px;
-  color: #e8c0eb;
-  margin-top: 11px;
+/* Vékony aláhúzás, ami alapból láthatatlan, hoverre jön elő */
+.btns .genre-btn::after {
+  content: "";                 /* üres tartalom, de kell, hogy az ::after megjelenjen */
+  position: absolute;          /* a gombhoz képest pozicionálva (lásd: position: relative fent) */
+  left: 20px;                  /* ugyanannyi, mint a gomb bal paddingje, így a szöveg alatt kezdődik */
+  right: 48px;                 /* ugyanannyi, mint a jobb padding, így a szöveg alatt ér véget */
+  bottom: 2px;                 /* 2px-re a gomb aljától */
+  height: 2px;                 /* az aláhúzás vastagsága */
+  background: #fff;            /* fehér színű */
+  transform: scaleX(0);        /* vízszintesen 0-ra összenyomva, ezért nem látszik */
+  transform-origin: left;      /* balról növekszik jobbra, nem középről */
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Amikor az egér fölé kerül, vagy billentyűzettel (Tab) rálépnek */
+.btns .genre-btn:hover,
+.btns .genre-btn:focus-visible {
+  transform: translateX(14px); /* a gomb 14px-t jobbra csúszik */
+}
+
+/* Hovernél az aláhúzás kinyílik */
+.btns .genre-btn:hover::after,
+.btns .genre-btn:focus-visible::after {
+  transform: scaleX(1);        /* teljes szélességre nyúlik, tehát látható lesz */
+}
+
+/* Kattintás közben (lenyomva tartva) */
+.btns .genre-btn:active {
+  transform: translateX(14px) scale(0.98); /* marad jobbra tolva, és picit összébb megy (nyomás hatás) */
+}
+
+/* Billentyűzetes fókusz: látható keret a gomb körül (akadálymentesség miatt) */
+.btns .genre-btn:focus-visible {
+  outline: 2px solid #fff;     /* fehér körvonal */
+  outline-offset: 4px;         /* 4px távolság a gomb és a körvonal között */
+}
+
+/* Ha a felhasználó a rendszerében kikapcsolta az animációkat, akkor nincs mozgás */
+@media (prefers-reduced-motion: reduce) {
+  .btns .genre-btn,
+  .btns .genre-btn::after {
+    transition: none;          /* kikapcsolja az animációkat */
+  }
 }
 
 .mufaj {
@@ -114,13 +169,6 @@ body {
   align-items: center;
 }
 
-.fallback {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 1164px;
-  color: #e1ade5;
-}
 .bandak {
   display: flex;
   flex-direction: column;
@@ -194,4 +242,70 @@ body {
   flex-direction: column;
   justify-content: center;
   align-items: center;
+}
+
+.loader {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  min-height: 100vh;
+  animation: loaderFadeIn 0.5s ease-out;
+}
+
+/* betöltő kör */
+.loader-ring {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0%, #e1ade5 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  animation: loaderSpin 1s linear infinite;
+}
+
+.loader-text {
+  margin: 0;
+  font-size: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+  padding-left: 0.35em; 
+  color: #d0bdcf;
+  animation: loaderPulse 2s ease-in-out infinite;
+}
+
+/* betöltő sáv */
+.loader-bar {
+  width: 200px;
+  height: 2px;
+  background: rgba(225, 173, 229, 0.15);
+  overflow: hidden;
+}
+
+.loader-bar span {
+  display: block;
+  height: 100%;
+  background: #e1ade5;
+  transform-origin: left;
+  animation: loaderProgress var(--duration) cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes loaderSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes loaderPulse {
+  0%, 100% { opacity: 0.45; }
+  50%      { opacity: 1; }
+}
+
+@keyframes loaderProgress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes loaderFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
